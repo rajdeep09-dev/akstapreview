@@ -1,28 +1,45 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Preloader ---
     const preloader = document.getElementById('preloader');
-    const loadingBar = document.querySelector('.loading-bar');
-    const loadingCounter = document.querySelector('.loading-counter');
+    const loadingBar = document.querySelector('.preloader-bar-fill'); // Fixed selector
+    const loadingCounter = document.querySelector('.preloader-counter'); // Fixed selector
     
-    let progress = 0;
-    const interval = setInterval(() => {
-        progress += Math.floor(Math.random() * 5) + 1;
-        if (progress > 100) progress = 100;
-        
-        loadingBar.style.width = `${progress}%`;
-        loadingCounter.textContent = `${progress}%`;
-        
-        if (progress === 100) {
-            clearInterval(interval);
+    // Animate counter from 0 to 100 over 2s to match CSS bar animation
+    let count = 0;
+    const duration = 2000;
+    const intervalTime = 20;
+    const steps = duration / intervalTime;
+    const increment = 100 / steps;
+    
+    const counterInterval = setInterval(() => {
+        count += increment;
+        if (count >= 100) {
+            count = 100;
+            clearInterval(counterInterval);
+            // Trigger Exit
             setTimeout(() => {
-                preloader.classList.add('loaded');
-                // Trigger Hero Animations
-                document.querySelectorAll('.hero-content h1 span').forEach((span, i) => {
-                    span.style.animationDelay = `${0.5 + (i * 0.1)}s`;
-                });
-            }, 500);
+                preloader.classList.add('exit');
+                // Trigger Hero Animations after curtain split (0.8s duration)
+                setTimeout(() => {
+                    animateHero();
+                    preloader.style.display = 'none'; // Clean up
+                }, 800);
+            }, 500); // Short pause at 100%
         }
-    }, 30); // Approx 2 seconds
+        loadingCounter.textContent = Math.round(count);
+    }, intervalTime);
+
+    function animateHero() {
+        const heroTitle = document.querySelector('.hero-title');
+        // Word staggering is handled by CSS animation-delay on spans if we split them
+        // Let's split them now for the effect
+        const text = heroTitle.innerHTML;
+        // Don't split the span with class
+        // Simplified approach: Add 'is-visible' to all data-animate in hero
+        document.querySelectorAll('.hero [data-animate], .hero-title span').forEach(el => {
+            el.classList.add('is-visible');
+        });
+    }
 
     // --- Navbar Scroll Effect ---
     const navbar = document.querySelector('.navbar');
@@ -49,13 +66,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navToggle.addEventListener('click', () => {
         mobileMenu.classList.toggle('active');
-        navToggle.classList.toggle('active');
-        // Animate hamburger icon (simple cross transform can be added in CSS)
+        navToggle.classList.toggle('active'); // Animate hamburger
     });
 
     mobileLinks.forEach(link => {
         link.addEventListener('click', () => {
             mobileMenu.classList.remove('active');
+            navToggle.classList.remove('active');
         });
     });
 
@@ -69,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
                 window.scrollTo({
-                    top: targetElement.offsetTop - 80, // Adjust for navbar height
+                    top: targetElement.offsetTop - 80, 
                     behavior: 'smooth'
                 });
             }
@@ -85,53 +102,81 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Intersection Observer for Scroll Animations ---
     const observerOptions = {
-        threshold: 0.1,
+        threshold: 0.15,
         rootMargin: '0px 0px -50px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target); // Only animate once
+                entry.target.classList.add('is-visible');
+                
+                // Count up numbers
+                if (entry.target.querySelector('.counter')) {
+                    entry.target.querySelectorAll('.counter').forEach(runCounter);
+                }
+                
+                observer.unobserve(entry.target); 
             }
         });
     }, observerOptions);
 
-    // Observe sections and elements
-    document.querySelectorAll('section').forEach(section => {
-        section.classList.add('reveal');
-        observer.observe(section);
-    });
-
-    // Staggered animations for grids
-    document.querySelectorAll('.services-card, .portfolio-item, .team-card, .blog-card').forEach((el, index) => {
-        el.classList.add('reveal');
-        el.style.transitionDelay = `${(index % 3) * 0.1}s`; // Stagger based on column
+    // Observe all elements with data-animate
+    document.querySelectorAll('[data-animate]').forEach(el => {
         observer.observe(el);
     });
-
-    // --- Hero Text Word Stagger ---
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-        const text = heroTitle.innerText;
-        // Split by words but preserve HTML structure if possible, simplistic approach:
-        // Actually, let's just wrap existing words in spans
-        const words = heroTitle.innerHTML.split('<br>');
-        let newHtml = '';
-        words.forEach((line, lineIndex) => {
-            const lineWords = line.split(' ');
-            lineWords.forEach((word, wordIndex) => {
-                // Check if tag
-                if(word.includes('<') || word.trim() === '') {
-                   newHtml += word + ' ';
-                } else {
-                   newHtml += `<span style="animation-delay: ${(lineIndex * 5 + wordIndex) * 0.1}s">${word}</span> `;
-                }
-            });
-            if (lineIndex < words.length - 1) newHtml += '<br>';
+    
+    // Handle Stagger Groups
+    document.querySelectorAll('[data-animate-stagger="true"]').forEach(group => {
+        const children = group.children;
+        Array.from(children).forEach((child, index) => {
+            child.setAttribute('data-animate', 'fade-up'); // Default animation
+            child.style.transitionDelay = `${index * 0.15}s`;
+            observer.observe(child);
         });
-        heroTitle.innerHTML = newHtml;
+    });
+
+    // --- Number Counter Animation ---
+    function runCounter(el) {
+        const target = +el.getAttribute('data-target');
+        const duration = 2000; 
+        const increment = target / (duration / 16); 
+        
+        let current = 0;
+        const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+                el.innerText = Math.ceil(current);
+                requestAnimationFrame(updateCounter);
+            } else {
+                el.innerText = target;
+            }
+        };
+        updateCounter();
+    }
+
+    // --- 3D Tilt Effect for Cards ---
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+        document.querySelectorAll('.glass-panel, .portfolio-item').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -3; // Max 3deg
+                const rotateY = ((x - centerX) / centerX) * 3;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = ''; // Reset to CSS transition state
+                // Note: might conflict slightly with hover translateY, but usually fine
+            });
+        });
     }
 
     // --- FAQ Accordion ---
@@ -140,7 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const item = btn.parentElement;
             const isActive = item.classList.contains('active');
             
-            // Close all others
             document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
             
             if (!isActive) {
@@ -154,13 +198,4 @@ document.addEventListener('DOMContentLoaded', () => {
     if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();
     }
-    
-    // --- Lazy Load Images (Polyfill-like) ---
-    // Standard loading="lazy" is used in HTML, but we can add a fade-in effect on load
-    document.querySelectorAll('img').forEach(img => {
-        img.addEventListener('load', () => {
-            img.style.opacity = 1;
-        });
-        if(img.complete) img.style.opacity = 1;
-    });
 });

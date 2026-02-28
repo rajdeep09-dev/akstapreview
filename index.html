@@ -10,7 +10,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
@@ -22,24 +22,27 @@
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
     </div>
 
     <!-- Preloader -->
     <div id="preloader">
-        <div class="loader-content">
-            <div class="loader-logo">AKARSA</div>
-            <div class="loading-bar-container">
-                <div class="loading-bar"></div>
+        <div class="preloader-content">
+            <div class="preloader-logo">AKARSA</div>
+            <div class="preloader-bar-track">
+                <div class="preloader-bar-fill"></div>
             </div>
-            <div class="loading-counter">0%</div>
+            <div class="preloader-counter">0</div>
         </div>
+        <div class="preloader-curtain-left"></div>
+        <div class="preloader-curtain-right"></div>
     </div>
 
     <!-- Scroll To Top Button -->
     <button id="scroll-top" aria-label="Scroll to top">↑</button>
 
     <!-- Navbar -->
-    <header class="navbar">
+    <header class="navbar glass-nav">
         <div class="nav-container">
             <a href="#" class="nav-logo">
                 <img src="symbol.png" alt="Akarsa Logo">
@@ -51,8 +54,10 @@
                 <a href="#services" class="nav-link">Services</a>
                 <a href="#portfolio" class="nav-link">Portfolio</a>
                 <a href="#why-us" class="nav-link">Why Us</a>
-                <a href="#contact" class="nav-link btn btn-primary">Get Started</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </nav>
+
+            <button class="nav-cta btn btn-primary" onclick="location.href='#contact'">Get Started</button>
 
             <div class="nav-toggle">
                 <span></span>
@@ -69,29 +74,32 @@
         <a href="#services" class="nav-link">Services</a>
         <a href="#portfolio" class="nav-link">Portfolio</a>
         <a href="#why-us" class="nav-link">Why Us</a>
-        <a href="#contact" class="nav-link btn btn-primary">Get Started</a>
+        <a href="#contact" class="nav-link">Contact</a>
     </div>
 
     <main>
         <!-- Hero Section -->
         <section id="home" class="hero">
             <div class="hero-content">
-                <img src="akarsa.png" alt="Akarsa Brand" class="hero-logo-img">
-                <h1 class="hero-title">Crafting Digital Experiences<br>That Inspire Growth</h1>
-                <p class="hero-text">At Akarsa, we blend creativity, technology, and strategy to design powerful digital solutions that inspire growth. From graphic design and branding to web development, digital marketing, and AI-powered collaborations, we help brands evolve, connect, and thrive in today's fast-changing world.</p>
+                <div class="eyebrow-tag">
+                    <span class="pulsing-dot"></span>
+                    Powering Growth For 100+ Businesses
+                </div>
+                
+                <h1 class="hero-title">Crafting Digital Experiences<br>That Inspire <span class="gradient-text">Growth</span></h1>
+                
+                <p class="hero-text">At Akarsa, we blend creativity, technology, and strategy to design powerful digital solutions that inspire growth. From graphic design and branding to web development, digital marketing, and AI-powered collaborations.</p>
                 
                 <div class="hero-actions">
                     <a href="#services" class="btn btn-primary">Explore Services</a>
                     <a href="#portfolio" class="btn btn-outline">View Portfolios</a>
                 </div>
 
-                <div class="hero-social-proof glass-panel">
-                    <div class="avatar-group">
-                        <img src="testimonials/adidas.png" alt="Client 1" class="avatar">
-                        <img src="testimonials/starbucks.png" alt="Client 2" class="avatar">
-                        <img src="testimonials/decathlon.png" alt="Client 3" class="avatar">
-                    </div>
-                    <p class="section-eyebrow" style="margin-top: 10px; color: var(--text-secondary); font-size: 0.8rem;">Powering Growth For <span class="counter" data-target="100">0</span>+ Businesses</p>
+                <div class="scroll-indicator">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <rect x="5" y="2" width="14" height="20" rx="7" />
+                        <line x1="12" y1="6" x2="12" y2="10" />
+                    </svg>
                 </div>
             </div>
         </section>
@@ -100,21 +108,21 @@
         <section class="services-overview">
             <div class="container">
                 <div class="services-grid">
-                    <article class="card services-card glass-panel">
+                    <article class="card services-card glass-panel" data-animate="fade-up">
                         <img src="services/Creative%20&%20Strategic%20Design.svg" alt="Creative Design" class="service-icon" loading="lazy">
                         <h3>Creative & Strategic Design</h3>
                         <p>We craft visually striking and purpose-driven designs that go beyond aesthetics, helping your brand connect and grow.</p>
                         <a href="#services" class="card-cta">See More →</a>
                     </article>
                     
-                    <article class="card services-card glass-panel">
+                    <article class="card services-card glass-panel" data-animate="fade-up" style="transition-delay: 0.1s;">
                         <img src="services/Technology%20That%20Delivers.svg" alt="Technology" class="service-icon" loading="lazy">
                         <h3>Technology That Delivers</h3>
                         <p>From responsive websites to AI-driven innovations, we build solutions that are future-ready and performance-focused.</p>
                         <a href="#services" class="card-cta">See More →</a>
                     </article>
 
-                    <article class="card services-card glass-panel">
+                    <article class="card services-card glass-panel" data-animate="fade-up" style="transition-delay: 0.2s;">
                         <img src="services/Tailored%20For%20Your%20Brand.svg" alt="Tailored Strategy" class="service-icon" loading="lazy">
                         <h3>Tailored For Your Brand</h3>
                         <p>Every project is customized to your vision, ensuring unique strategies that resonate with your audience and goals.</p>
@@ -127,32 +135,32 @@
         <!-- About Section -->
         <section id="about" class="about">
             <div class="container">
-                <div class="about-wrapper glass-panel">
+                <div class="glass-card-wrapper glass-panel">
                     <div class="about-grid">
-                        <div class="about-img-container">
-                            <img src="about.html" srcset="https://www.akarsadyniq.com/_next/image?url=%2FAbout%20Us.gif&w=1080&q=75 1x" alt="About Akarsa Team" loading="lazy"> 
-                        </div>
                         <div class="about-content">
-                            <span class="section-eyebrow">About Us</span>
-                            <h2>Great Digital Agency For Your Business Solution</h2>
-                            <p>Akarsa is a creative and digital solutions agency that believes in redefining how brands communicate. With a blend of design, strategy, and innovation, we create meaningful experiences that resonate with audiences.</p>
+                            <span class="section-eyebrow">WHO WE ARE</span>
+                            <h2 data-animate="clip-up">Great Digital Agency For Your Business Solution</h2>
+                            <p data-animate="fade-up">Akarsa is a creative and digital solutions agency that believes in redefining how brands communicate. With a blend of design, strategy, and innovation, we create meaningful experiences that resonate with audiences.</p>
                             
-                            <ul class="about-list">
-                                <li>
-                                    <span class="arrow-red">>></span>
-                                    <div><strong>Human Centered Approach</strong> – Every design and strategy is built around real audience needs.</div>
-                                </li>
-                                <li>
-                                    <span class="arrow-pink">>></span>
-                                    <div><strong>Innovation-Driven Solutions</strong> – Leveraging creativity, technology, and AI for impactful results.</div>
-                                </li>
-                                <li>
-                                    <span class="arrow-blue">>></span>
-                                    <div><strong>End-to-End Support</strong> – From concept to execution, we guide brands through their entire digital journey.</div>
-                                </li>
-                            </ul>
+                            <div class="stats-row" data-animate="fade-up">
+                                <div class="stat-item">
+                                    <span class="stat-number counter" data-target="50">0</span><span class="stat-suffix">+</span>
+                                    <span class="stat-label">Projects</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number counter" data-target="3">0</span><span class="stat-suffix">+</span>
+                                    <span class="stat-label">Years Exp.</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number counter" data-target="98">0</span><span class="stat-suffix">%</span>
+                                    <span class="stat-label">Satisfaction</span>
+                                </div>
+                            </div>
                             
-                            <a href="about.html" class="btn btn-primary" style="margin-top: 20px;">Read More</a>
+                            <a href="about.html" class="btn btn-primary" style="margin-top: 32px;">Read More</a>
+                        </div>
+                        <div class="about-img-container" data-animate="scale-in">
+                            <img src="about.html" srcset="https://www.akarsadyniq.com/_next/image?url=%2FAbout%20Us.gif&w=1080&q=75 1x" alt="About Akarsa Team" loading="lazy"> 
                         </div>
                     </div>
                 </div>
@@ -163,61 +171,70 @@
         <section id="services" class="services-detailed">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-eyebrow">Our Services</span>
-                    <h2>End-to-End Digital Solutions<br>For Modern Businesses</h2>
+                    <span class="section-eyebrow">WHAT WE DO</span>
+                    <h2 data-animate="clip-up">End-to-End Digital Solutions</h2>
                 </div>
 
-                <div class="services-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+                <div class="services-grid" data-animate-stagger="true">
                     <!-- Service Items -->
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Graphic%20Design.svg" class="service-icon" alt="Graphic Design" loading="lazy">
                         <h3>Graphic Design</h3>
                         <p>From logos to marketing collateral, we design visual identities that tell your brand’s story with clarity and impact.</p>
                     </article>
 
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Web%20Development.svg" class="service-icon" alt="Web Dev" loading="lazy">
                         <h3>Web Development</h3>
                         <p>We build responsive, user-friendly, and SEO-optimized websites that enhance user experience and drive conversions.</p>
                     </article>
 
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Web%20Maintenance.svg" class="service-icon" alt="Maintenance" loading="lazy">
                         <h3>Web Maintenance</h3>
                         <p>Keep your website secure, fast, and up to date with our ongoing maintenance and support services.</p>
                     </article>
 
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Branding%20&%20Strategy.svg" class="service-icon" alt="Branding" loading="lazy">
                         <h3>Branding & Strategy</h3>
                         <p>We craft brand strategies that connect emotionally with your audience and position your business for long-term success.</p>
                     </article>
 
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Digital%20Marketing.svg" class="service-icon" alt="Marketing" loading="lazy">
                         <h3>Digital Marketing</h3>
                         <p>Boost your online presence with our data-driven campaigns in SEO, social media, and performance marketing.</p>
                     </article>
 
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Video%20Composition.svg" class="service-icon" alt="Video" loading="lazy">
                         <h3>Video Composition</h3>
                         <p>Engage your audience through story-driven video content that elevates your brand communication.</p>
                     </article>
                     
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Creative%20AI%20Collaboration.svg" class="service-icon" alt="AI" loading="lazy">
                         <h3>Creative AI Collaboration</h3>
                         <p>We integrate AI creativity tools to co-design innovative solutions that push boundaries and spark new possibilities.</p>
                     </article>
 
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Cultural%20Strategy.svg" class="service-icon" alt="Culture" loading="lazy">
                         <h3>Cultural Strategy</h3>
                         <p>Helping brands align with cultural trends and audience behavior to create authentic, relatable campaigns.</p>
                     </article>
 
-                    <article class="card glass-panel">
+                    <article class="card glass-panel service-card-detailed">
+                        <div class="accent-bar"></div>
                         <img src="portfolio/Something%20Undefined.svg" class="service-icon" alt="Undefined" loading="lazy">
                         <h3>Something Undefined</h3>
                         <p>We love challenges. Share your unique idea and let’s create something extraordinary together.</p>
@@ -229,45 +246,36 @@
         <!-- Why Choose Us -->
         <section id="why-us" class="why-choose">
             <div class="container">
-                <div class="about-wrapper glass-panel"> <!-- Reusing wrapper style for consistent background -->
+                <div class="glass-card-wrapper glass-panel">
                     <div class="why-grid">
-                        <div class="about-img-container">
+                        <div class="about-img-container" data-animate="scale-in">
                             <img src="https://www.akarsadyniq.com/_next/image?url=%2Ftestimonials%2FOur%20Testimonials.gif&w=1080&q=75" alt="Why Choose Us" loading="lazy">
                         </div>
                         <div class="why-content">
-                            <span class="section-eyebrow">Why Choose Akarsa</span>
-                            <h2>Discover The Benefits Of<br>Working With Akarsa</h2>
+                            <span class="section-eyebrow">WHY CHOOSE AKARSA</span>
+                            <h2 data-animate="clip-up">Discover The Benefits</h2>
                             
-                            <div class="why-list">
-                                <div class="why-item">
-                                    <div class="why-left">
+                            <div class="why-list" data-animate-stagger="true">
+                                <div class="why-item card glass-panel">
+                                    <div class="why-header">
                                         <span class="arrow-red">>></span>
-                                        <div class="why-title-group">
-                                            <span>Human Centered</span>
-                                            <span>Approach</span>
-                                        </div>
+                                        <h4>Human Centered Approach</h4>
                                     </div>
                                     <p>Every design and strategy is built around real audience needs. We ensure every idea is both visually impactful and aligned with your business goals.</p>
                                 </div>
 
-                                <div class="why-item">
-                                    <div class="why-left">
+                                <div class="why-item card glass-panel">
+                                    <div class="why-header">
                                         <span class="arrow-pink">>></span>
-                                        <div class="why-title-group">
-                                            <span>Tech-Driven</span>
-                                            <span>Solutions</span>
-                                        </div>
+                                        <h4>Tech-Driven Solutions</h4>
                                     </div>
                                     <p>Leveraging the latest tools and AI innovations, our team integrates cutting-edge technology to deliver future-ready digital experiences.</p>
                                 </div>
 
-                                <div class="why-item">
-                                    <div class="why-left">
+                                <div class="why-item card glass-panel">
+                                    <div class="why-header">
                                         <span class="arrow-blue">>></span>
-                                        <div class="why-title-group">
-                                            <span>Tailored For Your</span>
-                                            <span>Brand</span>
-                                        </div>
+                                        <h4>Tailored For Your Brand</h4>
                                     </div>
                                     <p>Every project is custom, not cookie-cutter. We create unique solutions that reflect your brand’s identity and vision.</p>
                                 </div>
@@ -282,74 +290,50 @@
         <section id="portfolio" class="portfolio">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-eyebrow">Our Portfolio</span>
-                    <h2>Our Work Speaks Louder</h2>
+                    <span class="section-eyebrow">OUR WORK</span>
+                    <h2 data-animate="clip-up">Our Work Speaks Louder</h2>
                 </div>
 
-                <div class="portfolio-grid">
-                    <div class="portfolio-item glass-panel">
+                <div class="portfolio-grid bento-grid" data-animate-stagger="true">
+                    <div class="portfolio-item glass-panel large">
                         <img src="portfolio2/P1.svg" alt="Graphic Design Case" class="portfolio-img" loading="lazy">
                         <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <h3>Graphic Design</h3>
-                                <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">View Case</span>
-                            </div>
+                            <h3>Graphic Design</h3>
+                            <span class="project-tag">Branding</span>
+                            <span class="view-project">View Project →</span>
                         </div>
                     </div>
 
-                    <div class="portfolio-item glass-panel">
+                    <div class="portfolio-item glass-panel small">
                         <img src="portfolio2/P2.svg" alt="Web Dev Case" class="portfolio-img" loading="lazy">
                         <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <h3>Web Development</h3>
-                                <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">View Case</span>
-                            </div>
+                            <h3>Web Development</h3>
+                            <span class="project-tag">Development</span>
+                            <span class="view-project">View Project →</span>
                         </div>
                     </div>
 
-                    <div class="portfolio-item glass-panel">
+                    <div class="portfolio-item glass-panel small">
                         <img src="portfolio2/P3.svg" alt="Branding Case" class="portfolio-img" loading="lazy">
                         <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <h3>Branding & Strategy</h3>
-                                <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">View Case</span>
-                            </div>
+                            <h3>Branding</h3>
+                            <span class="project-tag">Strategy</span>
+                            <span class="view-project">View Project →</span>
                         </div>
                     </div>
 
-                    <div class="portfolio-item glass-panel">
+                    <div class="portfolio-item glass-panel large">
                         <img src="portfolio2/Digital%20Marketing%20(2).svg" alt="Marketing Case" class="portfolio-img" loading="lazy">
                         <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <h3>Digital Marketing</h3>
-                                <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">View Case</span>
-                            </div>
-                        </div>
-                    </div>
-
-                     <div class="portfolio-item glass-panel">
-                        <img src="portfolio2/Video%20Composition%20(1).svg" alt="Video Case" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <h3>Video Composition</h3>
-                                <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">View Case</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="portfolio-item glass-panel">
-                        <img src="portfolio2/Creative%20AI%20Collaboration%20(1).svg" alt="AI Case" class="portfolio-img" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <div class="portfolio-info">
-                                <h3>Creative AI</h3>
-                                <span class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">View Case</span>
-                            </div>
+                            <h3>Digital Marketing</h3>
+                            <span class="project-tag">Marketing</span>
+                            <span class="view-project">View Project →</span>
                         </div>
                     </div>
                 </div>
                 
                 <div style="text-align: center; margin-top: 40px;">
-                    <a href="portfolio.html" class="btn btn-outline">View All →</a>
+                    <a href="portfolio.html" class="btn btn-outline">View All Projects</a>
                 </div>
             </div>
         </section>
@@ -357,216 +341,16 @@
         <!-- Testimonials -->
         <section id="testimonials" class="testimonials">
             <div class="container">
-                <div class="testimonials-wrapper glass-panel">
-                    <span class="section-eyebrow">Our Testimonials</span>
-                    <h2>Trusted By Clients Worldwide</h2>
+                <div class="testimonials-wrapper glass-panel" data-animate="scale-in">
+                    <div class="quote-mark">“</div>
+                    <blockquote class="quote-text">
+                        Akarsa didn’t just make an ad, they created motion. They captured the joy, the sweat, the laughter, and the teamwork that lives inside our stores. From script to screen, everything felt natural and real. The video still gives us goosebumps. It’s not marketing, it’s storytelling with soul.
+                    </blockquote>
                     
-                    <div class="testimonials-content">
-                        <blockquote class="quote-text">
-                            “Akarsa didn’t just make an ad, they created motion. They captured the joy, the sweat, the laughter, and the teamwork that lives inside our stores. From script to screen, everything felt natural and real. The video still gives us goosebumps. It’s not marketing, it’s storytelling with soul.”
-                        </blockquote>
-                        
-                        <div class="client-info">
-                            <img src="testimonials/decathlon.png" alt="Decathlon" class="client-logo" loading="lazy">
-                            <div>
-                                <strong>Decathlon Indore</strong><br>
-                                <span style="color: var(--text-secondary); font-size: 0.9rem;">Indore</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Team -->
-        <section id="team" class="team">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">Our Team</span>
-                    <h2>The Creative Minds Driving Your Success</h2>
-                </div>
-
-                <div class="team-grid">
-                    <div class="team-card glass-panel">
-                        <div class="team-img-wrapper">
-                            <img src="https://www.akarsadyniq.com/_next/image?url=%2Fteam%2Fcine.png&w=1080&q=75" alt="Bhupendra Yadav" class="team-img" loading="lazy">
-                        </div>
-                        <h3>Bhupendra Yadav</h3>
-                        <p>Cinematographer</p>
-                    </div>
-
-                    <div class="team-card glass-panel">
-                        <div class="team-img-wrapper">
-                            <img src="https://www.akarsadyniq.com/_next/image?url=%2Fteam%2Fedit.png&w=1080&q=75" alt="Mayank Banna" class="team-img" loading="lazy">
-                        </div>
-                        <h3>Mayank Banna</h3>
-                        <p>Video Editor</p>
-                    </div>
-
-                    <div class="team-card glass-panel">
-                        <div class="team-img-wrapper">
-                            <img src="https://www.akarsadyniq.com/_next/image?url=%2Fteam%2Fbackend.png&w=1080&q=75" alt="Abhay Thakur" class="team-img" loading="lazy">
-                        </div>
-                        <h3>Abhay Thakur</h3>
-                        <p>Backend Developer</p>
-                    </div>
-
-                    <div class="team-card glass-panel">
-                        <div class="team-img-wrapper">
-                            <img src="https://www.akarsadyniq.com/_next/image?url=%2Fteam%2Fppc.png&w=1080&q=75" alt="Rishabh Mandal" class="team-img" loading="lazy">
-                        </div>
-                        <h3>Rishabh Mandal</h3>
-                        <p>PPC Specialist</p>
-                    </div>
-
-                     <div class="team-card glass-panel">
-                        <div class="team-img-wrapper">
-                            <img src="https://www.akarsadyniq.com/_next/image?url=%2Fteam%2Fai.png&w=1080&q=75" alt="Aryan Mishra" class="team-img" loading="lazy">
-                        </div>
-                        <h3>Aryan Mishra</h3>
-                        <p>AI Engineer</p>
-                    </div>
-
-                     <div class="team-card glass-panel">
-                        <div class="team-img-wrapper">
-                            <img src="https://www.akarsadyniq.com/_next/image?url=%2Fteam%2Fchro.png&w=1080&q=75" alt="Renu Chaturvedi" class="team-img" loading="lazy">
-                        </div>
-                        <h3>Renu Chaturvedi</h3>
-                        <p>CHRO</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Careers -->
-        <section id="careers" class="careers">
-            <div class="container">
-                <div class="careers-card glass-panel">
-                    <div class="careers-img-grid">
-                        <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
-                            <img src="careers/Brand-Focused%20Strategies.svg" alt="Career 1" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
-                        </div>
-                        <div style="display: flex; flex-direction: column; gap: 10px;">
-                            <div style="border-radius: 12px; overflow: hidden; height: 50%;">
-                                <img src="careers/Collaborative%20&%20Transparent%20Approach.svg" alt="Career 2" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
-                            </div>
-                            <div style="border-radius: 12px; overflow: hidden; height: 50%;">
-                                <img src="careers/Tailored%20for%20Your%20Business.svg" alt="Career 3" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="careers-content">
-                        <span class="section-eyebrow">Careers</span>
-                        <h2>Join The Akarsa Team</h2>
-                        <p>We're always on the lookout for creative thinkers, tech innovators, and strategic minds. At Akarsa, you'll work on diverse projects, collaborate with global clients, and grow with a culture that values innovation and originality.</p>
-                        <div style="display: flex; gap: 16px; margin-top: 16px;">
-                            <a href="career.html" class="btn btn-primary">Explore Open Roles</a>
-                            <a href="career.html" class="btn btn-outline">Apply Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Blog -->
-        <section id="blog" class="blog">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">Blog</span>
-                    <h2>Insights & Inspiration</h2>
-                </div>
-
-                <div class="blog-grid">
-                    <article class="card blog-card glass-panel">
-                        <div class="blog-img-wrapper">
-                            <img src="blog/Blog%201.svg" alt="Blog 1" loading="lazy">
-                        </div>
-                        <div class="blog-content">
-                            <h3>The Zero Law Era: Decoding the Data...</h3>
-                            <p>At Akarsa, our mission is to seek truth in marketing. And the truth, according to our latest market analyses...</p>
-                            <div class="blog-meta">
-                                <span>By Akarsa Team</span> | <span>Oct 10, 2025</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card blog-card glass-panel">
-                        <div class="blog-img-wrapper">
-                            <img src="blog/Blog%202.svg" alt="Blog 2" loading="lazy">
-                        </div>
-                        <div class="blog-content">
-                            <h3>When Philosophy Meets Branding...</h3>
-                            <p>In the dynamic chaos of the Zero Law Era – a world where old rules crumble and authenticity reigns...</p>
-                            <div class="blog-meta">
-                                <span>By Akarsa Team</span> | <span>Oct 10, 2025</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card blog-card glass-panel">
-                        <div class="blog-img-wrapper">
-                            <img src="blog/Blog%203.svg" alt="Blog 3" loading="lazy">
-                        </div>
-                        <div class="blog-content">
-                            <h3>Beyond Trends: Can Authenticity Go Viral?</h3>
-                            <p>The modern digital landscape is a relentless storm of manufactured moments. Influencer campaigns...</p>
-                            <div class="blog-meta">
-                                <span>By Akarsa Team</span> | <span>Oct 10, 2025</span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQs -->
-        <section id="faqs" class="faqs">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-eyebrow">FAQs</span>
-                    <h2>Your Top Questions Answered</h2>
-                </div>
-
-                <div class="faq-wrapper glass-panel">
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            What is Akarsa?
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>Akarsa is a creation studio where art meets intelligence. We build digital experiences, brands, and systems that blend human emotion with artificial precision.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            What kind of work does Akarsa do?
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>We do branding, graphic design, web development, digital marketing, video production, and AI-assisted creative collaboration — all tailored to client needs.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Does Akarsa actually use artificial intelligence?
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>Yes — we use AI to accelerate ideation, generate creative assets, prototype UX, and enhance analytics. But human direction and craft remain central to our output.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            How can someone start working with Akarsa?
-                            <span class="faq-icon">+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>Use the Contact link or the Get Started CTA in the header to reach out. We typically begin with a short discovery call.</p>
-                        </div>
+                    <div class="client-info">
+                        <div class="stars">★★★★★</div>
+                        <strong>Decathlon Indore</strong>
+                        <span class="client-role">Indore</span>
                     </div>
                 </div>
             </div>
@@ -576,11 +360,14 @@
         <section id="contact" class="cta-section">
             <div class="container">
                 <div class="cta-box glass-panel">
-                    <h2>Let’s Build Something Remarkable</h2>
-                    <p>Ready to take your brand to the next level? Partner with Akarsa for a future-focused digital journey.</p>
-                    <div class="cta-buttons">
-                        <a href="contact.html" class="btn btn-primary">Contact Us</a>
-                        <a href="contact.html" class="btn btn-outline">Request a Proposal</a>
+                    <h2 data-animate="clip-up">Let’s Build Something <span class="gradient-text">Great</span> Together</h2>
+                    <p data-animate="fade-up">Ready to take your brand to the next level? Partner with Akarsa for a future-focused digital journey.</p>
+                    <div class="cta-buttons" data-animate="fade-up">
+                        <a href="contact.html" class="btn btn-primary">Start a Project</a>
+                        <a href="contact.html" class="btn btn-outline">View Our Work</a>
+                    </div>
+                    <div class="response-time">
+                        <span class="pulsing-dot-green"></span> Typically responds within 2 hours
                     </div>
                 </div>
             </div>
@@ -596,7 +383,7 @@
                     <a href="#" class="footer-logo">
                         <img src="symbol.png" alt="Akarsa">
                     </a>
-                    <p style="color: var(--text-secondary); line-height: 1.6;">Akarsa is your trusted partner for graphic design, branding, web development, digital marketing, and AI-powered creativity.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.9rem;">Akarsa is your trusted partner for graphic design, branding, web development, digital marketing, and AI-powered creativity.</p>
                     <div class="social-links">
                         <a href="#" class="social-btn" aria-label="Facebook">F</a>
                         <a href="#" class="social-btn" aria-label="Instagram">I</a>
@@ -617,7 +404,7 @@
                 </div>
 
                 <div class="footer-col">
-                    <h4>Our Services</h4>
+                    <h4>Services</h4>
                     <ul class="footer-links">
                         <li><a href="#">Graphic Design</a></li>
                         <li><a href="#">Web Development</a></li>
@@ -628,30 +415,18 @@
                 </div>
 
                 <div class="footer-col">
-                    <h4>Newsletter</h4>
-                    <form class="newsletter-form">
-                        <input type="email" placeholder="Email Address" class="newsletter-input" required>
-                        <button type="submit" class="newsletter-btn">➤</button>
-                    </form>
-                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 10px;">
-                        <input type="checkbox" id="privacy"> <label for="privacy">I agree to the Privacy Policy</label>
-                    </div>
-                    
-                    <div style="margin-top: 20px; font-size: 0.9rem; color: var(--text-secondary);">
-                        <p><strong>Headquarters:</strong></p>
-                        <p>Dubai, United Arab Emirates</p>
-                        <p>Indore, Madhya Pradesh, India</p>
-                    </div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>Dubai, United Arab Emirates</li>
+                        <li>Indore, Madhya Pradesh, India</li>
+                        <li style="margin-top: 16px;"><a href="mailto:hello@akarsa.com" style="color: white;">hello@akarsa.com</a></li>
+                    </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <div>© <span id="current-year">2025</span> Akarsa Studio Pvt Limited. All Rights Reserved.</div>
-                <div>Created with ❤️ by Akarsa Team</div>
-                <div style="display: flex; gap: 16px;">
-                    <a href="#" style="color: inherit;">Privacy Policy</a>
-                    <a href="#" style="color: inherit;">Terms & Conditions</a>
-                </div>
+                <div>© <span id="current-year">2025</span> Akarsa Studio Pvt Ltd.</div>
+                <div><a href="#">Designed by F12X Studio</a></div>
             </div>
         </div>
     </footer>
